@@ -1,0 +1,11 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {evaluate,decisionExport} from './core.mjs';import {readFileSync} from 'node:fs';
+const p=()=>JSON.parse(readFileSync(new URL('./example.json',import.meta.url),'utf8'));
+test('unverified alternative excluded',()=>assert.deepEqual(evaluate(p()).ranking,['A']));
+test('high risk blocks',()=>{let x=p();x.risks=[{severity:'high',status:'open'}];assert.deepEqual(evaluate(x).ranking,[])});
+test('closure requires evidence',()=>{let x=p();x.risks=[{severity:'critical',status:'closed'}];assert.deepEqual(evaluate(x).ranking,[])});
+test('missing evidence blocks',()=>{let x=p();x.alternatives[0].evidence.strength.reference='';assert.deepEqual(evaluate(x).ranking,[])});
+test('out of range',()=>{let x=p();x.alternatives[0].values.mass=0;assert.equal(evaluate(x).results[0].score,null)});
+test('invalid weight',()=>{let x=p();x.criteria[0].weight=0;assert.throws(()=>evaluate(x))});
+test('duplicate ID',()=>{let x=p();x.alternatives.push(x.alternatives[0]);assert.throws(()=>evaluate(x))});
+test('unknown risk target',()=>{let x=p();x.risks=[{severity:'high',status:'open',alternative:'Z'}];assert.throws(()=>evaluate(x))});
+test('export remains proposed',()=>{let x=p();assert.equal(decisionExport(x,evaluate(x)).decisions[0].status,'proposed')});
