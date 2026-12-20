@@ -1,0 +1,55 @@
+{
+  "name": "Synthetic bracket comparison",
+  "criteria": [
+    {
+      "id": "mass",
+      "weight": 2,
+      "min": 1,
+      "max": 5,
+      "direction": "min"
+    },
+    {
+      "id": "cost",
+      "weight": 1,
+      "min": 10,
+      "max": 50,
+      "direction": "min"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "strength"
+    },
+    {
+      "id": "assembly"
+    }
+  ],
+  "alternatives": [
+    {
+      "id": "A",
+      "values": {
+        "mass": 2,
+        "cost": 30
+      },
+      "evidence": {
+        "strength": {
+          "status": "pass",
+          "reference": "Synthetic example only"
+        },
+        "assembly": {
+          "status": "pass",
+          "reference": "Synthetic example only"
+        }
+      }
+    },
+    {
+      "id": "B",
+      "values": {
+        "mass": 1,
+        "cost": 20
+      },
+      "evidence": {}
+    }
+  ],
+  "risks": []
+}
