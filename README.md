@@ -19,5 +19,8 @@ Install Node.js 20+ and run `npm test`.
 ## Privacy and limitations
 Data stays in the current browser profile and is not encrypted or synchronized. Export backups regularly. JSON import replaces current records after confirmation. Source attribution is self-reported, not a verified authorization system. Do not store secrets.
 
+## Governance and decision records
+See [publication governance](GOVERNANCE.md). The [engineering optimization record](decisions/engineering-optimization.json) is an importable methodology decision in Turkish, not an executable engineering optimizer. Approval of a decision does not certify implementation or test results.
+
 ## License
 MIT.
